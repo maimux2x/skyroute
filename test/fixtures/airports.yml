@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+hnd:
+  code: HND
+  name: 羽田空港
+  city: 東京
+
+itm:
+  code: ITM
+  name: 伊丹空港
+  city: 大阪
