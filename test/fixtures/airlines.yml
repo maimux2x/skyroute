@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# 参照先の主キーが文字列なので、hub_airport: hnd のようなラベル参照ではなく
+# 外部キーの値を直接書く
+jl:
+  code: JL
+  name: 日本航空
+  hub_airport_code: HND
+
+nh:
+  code: NH
+  name: 全日本空輸
+  hub_airport_code: HND

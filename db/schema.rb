@@ -10,9 +10,18 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_102130) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_110445) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "airlines", primary_key: "code", id: :string, force: :cascade do |t|
+    t.string "name", null: false
+    t.string "hub_airport_code", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["hub_airport_code"], name: "index_airlines_on_hub_airport_code"
+    t.check_constraint "code::text ~ '^[A-Z0-9]{2}$'::text", name: "airlines_code_format"
+  end
 
   create_table "airports", primary_key: "code", id: :string, force: :cascade do |t|
     t.string "name", null: false
@@ -21,4 +30,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_102130) do
     t.datetime "updated_at", null: false
     t.check_constraint "code::text ~ '^[A-Z]{3}$'::text", name: "airports_code_format"
   end
+
+  add_foreign_key "airlines", "airports", column: "hub_airport_code", primary_key: "code"
 end
